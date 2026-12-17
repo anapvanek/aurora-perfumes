@@ -511,7 +511,7 @@ const PROMO_A={"HAWAS REINA":[65000,"Sin el envoltorio"]};  // promo especial: p
 const HIDE_SOON=true;  // true = los árabes "Próximamente" no se muestran en la página
 const HIDE_OUT=true;  // true = los árabes sin stock (OUT_A) no se muestran en la página
 const HIDE_OUT_E=true;  // true = los extractos sin stock no se muestran en la página
-const STOCK_API="";  // enlace de la aplicación web de tools/stockApi.gs (stock en vivo y /admin). Vacío = usa solo lo de este archivo
+const STOCK_API="https://script.google.com/macros/s/AKfycbwDG5JYls0xK4-___9xUiBMp3xL7XSfC26DGKm9o3tkuLZWEqomorsYo_6HxW5jOW1m/exec";  // enlace de la aplicación web de tools/stockApi.gs (stock en vivo y /admin). Vacío = usa solo lo de este archivo
 
 /* Stock en vivo desde la planilla (tools/stockApi.gs): pisa OUT_A, SOON_A y EXT */
 if(window.LIVE){const L=window.LIVE,tog=(a,n,on)=>{const i=a.indexOf(n);if(on&&i<0)a.push(n);if(!on&&i>=0)a.splice(i,1)};
@@ -856,7 +856,7 @@ tick();setInterval(tick,1000)})();
 </script>
 <script>
 /* Arranque: pide el stock en vivo a la planilla y después corre la página (script #app) */
-(function(){var API="",K="aurora-live",c=null,go=false;
+(function(){var API="https://script.google.com/macros/s/AKfycbwDG5JYls0xK4-___9xUiBMp3xL7XSfC26DGKm9o3tkuLZWEqomorsYo_6HxW5jOW1m/exec",K="aurora-live",c=null,go=false;
 try{c=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
 function sig(d){return d?JSON.stringify([d.A,d.E]):""}
 function boot(d){if(go)return;go=true;window.LIVE=d||null;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)}

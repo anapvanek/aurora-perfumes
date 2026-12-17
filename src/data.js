@@ -31,4 +31,4 @@ const PROMO_A={"HAWAS REINA":[65000,"Sin el envoltorio"]};  // promo especial: p
 const HIDE_SOON=true;  // true = los árabes "Próximamente" no se muestran en la página
 const HIDE_OUT=true;  // true = los árabes sin stock (OUT_A) no se muestran en la página
 const HIDE_OUT_E=true;  // true = los extractos sin stock no se muestran en la página
-const STOCK_API="";  // enlace de la aplicación web de tools/stockApi.gs (stock en vivo y /admin). Vacío = usa solo lo de este archivo
+const STOCK_API="https://script.google.com/macros/s/AKfycbwDG5JYls0xK4-___9xUiBMp3xL7XSfC26DGKm9o3tkuLZWEqomorsYo_6HxW5jOW1m/exec";  // enlace de la aplicación web de tools/stockApi.gs (stock en vivo y /admin). Vacío = usa solo lo de este archivo
