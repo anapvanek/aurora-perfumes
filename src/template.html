@@ -477,8 +477,12 @@ body.lock{overflow:hidden}
   </div>
 </div>
 
-<script>
+<script type="text/plain" id="app">
 {{DATA}}
+/* Stock en vivo desde la planilla (tools/stockApi.gs): pisa OUT_A, SOON_A y EXT */
+if(window.LIVE){const L=window.LIVE,tog=(a,n,on)=>{const i=a.indexOf(n);if(on&&i<0)a.push(n);if(!on&&i>=0)a.splice(i,1)};
+  DATA.forEach(([b,its])=>its.forEach(it=>{const s=L.A&&L.A[it[0]];if(!s)return;tog(OUT_A,it[0],s==="NO");tog(SOON_A,it[0],s.startsWith("PR"))}));
+  EXT.forEach(([b,its])=>its.forEach(it=>{const s=L.E&&L.E[it[0]];if(s)it[1]=s==="SI"?1:0}))}
 const PHOTOS={{PHOTOS}};
 const CONTAIN=new Set({{CONTAIN}});
 const HD=new Set({{HD}});const big=k=>HD.has(k)?"img/hd/"+k+".jpg":PHOTOS[k];
@@ -815,6 +819,19 @@ function tick(){const now=Date.now();document.querySelectorAll("[data-cd]").forE
   el.dataset.on=1;
   if(el.dataset.cd1)el.innerHTML=`Llega en: <b>${c}</b>`;else{el.classList.add("cd");el.innerHTML=`<small>Llega en</small><b>${c}</b>`}})}
 tick();setInterval(tick,1000)})();
+</script>
+<script>
+/* Arranque: pide el stock en vivo a la planilla y después corre la página (script #app) */
+(function(){var API="{{STOCK_API}}",K="aurora-live",c=null,go=false;
+try{c=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+function sig(d){return d?JSON.stringify([d.A,d.E]):""}
+function boot(d){if(go)return;go=true;window.LIVE=d||null;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)}
+if(!API){boot(null);return}
+if(c&&c.d)boot(c.d);else setTimeout(function(){boot(null)},3000);
+fetch(API).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw 0;
+  var changed=!c||sig(c.d)!==sig(d);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:{A:d.A,E:d.E}}))}catch(e){}
+  if(!go)boot(d);else if(changed&&window.LIVE){try{if(sessionStorage.getItem("aurora-rl"))return;sessionStorage.setItem("aurora-rl","1")}catch(e){return}location.reload()}
+}).catch(function(){boot(c&&c.d)});})();
 </script>
 </body>
 </html>

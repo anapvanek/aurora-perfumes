@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stock · Aurora Perfumes</title>
+<link rel="icon" href="../logo.png">
+<style>
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--verde:#385031;--bosque:#1E2A1B;--marfil:#FBFAF7;--lino:#E5E2DA;--ambar:#B39A6B;--oro:#D9C49A;--texto:#1E2A1B;--suave:#4A5A45;--ok:#2f6b3a;--no:#a8261d;--linea:#d9d4c8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfil);color:var(--texto);font-family:Montserrat,Arial,sans-serif;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--verde);color:var(--marfil);padding:12px 16px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:860px;margin:0 auto}
+h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.02em}
+h1 span{color:var(--oro);font-weight:600}
+.pinbox{display:flex;gap:6px;align-items:center}
+.pinbox input{width:96px;height:38px;border-radius:999px;border:1px solid var(--oro);background:transparent;color:var(--marfil);padding:0 14px;font:inherit;letter-spacing:.2em}
+.pinbox input::placeholder{color:#cfd6c8;letter-spacing:0}
+.btn{height:38px;border-radius:999px;border:0;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--oro);color:var(--bosque)}
+.btn.ghost{background:transparent;color:var(--marfil);border:1px solid var(--oro)}
+.bar{max-width:860px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.tabs button{height:34px;border:0;border-radius:999px;background:transparent;color:var(--marfil);font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--marfil);color:var(--verde)}
+.search{flex:1 1 180px;height:38px;border-radius:999px;border:0;padding:0 16px;font:inherit;min-width:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{height:32px;border-radius:999px;border:1px solid var(--oro);background:transparent;color:var(--marfil);font:inherit;font-size:13px;font-weight:600;padding:0 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--oro);color:var(--bosque)}
+main{max-width:860px;margin:0 auto;padding:12px 16px 80px}
+.msg{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--lino);color:var(--texto);line-height:1.45}
+.msg.err{background:#f6dcd8;color:#6d1a13}
+.brand{margin:18px 0 6px;font-size:12px;font-weight:700;letter-spacing:.25em;color:#7d6a43}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.row img,.row .ph{width:52px;height:52px;border-radius:12px;object-fit:contain;background:#fff;flex-shrink:0;border:1px solid var(--lino)}
+.row .ph{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--suave);font-size:13px}
+.info{flex:1;min-width:0}
+.name{font-weight:700;font-size:15px;line-height:1.25}
+.state{margin-top:4px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.chip.on{background:#e3efe4;color:var(--ok)}
+.chip.off{background:#f6dcd8;color:var(--no)}
+.chip.soon{background:#efe7d6;color:#6b5527}
+.saving{color:var(--suave)}
+.saved{color:var(--ok)}
+.fail{color:var(--no)}
+.qty{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--marfil);font-size:22px;font-weight:700;color:var(--verde);cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty input{width:56px;height:44px;border-radius:12px;border:1px solid var(--linea);text-align:center;font:inherit;font-size:18px;font-weight:700;color:var(--texto)}
+.qty input:disabled{background:var(--lino)}
+.qty input::placeholder{font-size:12px;font-weight:500;color:#9a9a8e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.count{color:var(--suave);font-size:13px;margin:10px 0 0}
+@media (max-width:520px){.row{gap:10px;padding:10px}.row img,.row .ph{width:44px;height:44px}.qty button{width:40px}.qty input{width:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Aurora <span>· Stock</span></h1>
+    <form class="pinbox" id="pinform" autocomplete="off">
+      <label class="sr" for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+      <button class="btn" type="submit" id="pinbtn">Entrar</button>
+    </form>
+  </div>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Categoría">
+      <button type="button" data-c="A" aria-pressed="true">Originales</button>
+      <button type="button" data-c="E" aria-pressed="false">Extractos</button>
+    </div>
+    <label class="sr" for="q">Buscar</label>
+    <input class="search" id="q" type="search" placeholder="Buscar perfume o marca">
+  </div>
+  <div class="bar filters" role="group" aria-label="Filtrar">
+    <button type="button" data-f="all" aria-pressed="true">Todos</button>
+    <button type="button" data-f="on" aria-pressed="false">En la página</button>
+    <button type="button" data-f="off" aria-pressed="false">Sin stock</button>
+    <button type="button" data-f="nq" aria-pressed="false">Sin cantidad cargada</button>
+  </div>
+</header>
+<main>
+  <div id="msg"></div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</main>
+<script>
+const API="{{STOCK_API}}";
+const ITEMS={{ITEMS}};
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const cap=s=>s.toLowerCase().replace(/(^|[\s(&'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ml|Edp|Edt|Am|Pm|Ck)\b/g,m=>m.toUpperCase());
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let cat="A",filt="all",q="",pin=LS.get("aurora-pin",""),authed=false,live=null;
+const st={};      // "c|n" -> {s:"SI"/"NO"/"PRÓXIMAMENTE", q:number|null, note:""}
+const timers={};
+function msg(t,err){$("msg").innerHTML=t?`<div class="msg${err?" err":""}">${t}</div>`:""}
+function key(it){return it.c+"|"+it.n}
+async function load(){
+  if(!API){msg("Todavía falta conectar la planilla: hay que publicar el script de stock (tools/stockApi.gs) y pasar su enlace.",true);render();return}
+  msg("Cargando stock de la planilla…");
+  try{const r=await fetch(API);const d=await r.json();if(!d.ok)throw 0;live=d;
+    ITEMS.forEach(it=>{const s=(it.c==="A"?d.A:d.E)[it.n],qq=(it.c==="A"?d.QA:d.QE)[it.n];st[key(it)]={s:s||"NO",q:qq===undefined?null:qq,note:""}});
+    msg(authed?"":"Ingresá el PIN para poder cambiar cantidades.");
+  }catch(e){msg("No pude leer el stock de la planilla. Revisá la conexión y recargá la página.",true)}
+  render()}
+async function post(body){const r=await fetch(API,{method:"POST",body:JSON.stringify(Object.assign({pin},body))});return r.json()}
+async function login(p){pin=p;msg("Verificando PIN…");
+  try{const d=await post({check:1});if(d.ok){authed=true;LS.set("aurora-pin",p);$("pin").value="";$("pinform").innerHTML=`<button class="btn ghost" type="button" id="out">Salir</button>`;$("out").onclick=()=>{LS.set("aurora-pin","");location.reload()};msg("");render()}
+    else{authed=false;msg(d.error||"PIN incorrecto",true)}}
+  catch(e){msg("No pude verificar el PIN. Probá de nuevo.",true)}}
+function chip(s){return s==="SI"?'<span class="chip on">En la página</span>':s&&s.startsWith("PR")?'<span class="chip soon">Próximamente</span>':'<span class="chip off">Sin stock · oculto</span>'}
+function rowHTML(it){const k=key(it),x=st[k]||{s:"NO",q:null,note:""};const dis=!authed||!API?" disabled":"";
+  const img=it.img?`<img src="../img/${it.img}.jpg" alt="" loading="lazy">`:`<div class="ph" aria-hidden="true">${cap(it.n).split(" ").map(w=>w[0]).slice(0,2).join("")}</div>`;
+  return `<div class="row" data-k="${k}">${img}<div class="info"><div class="name">${cap(it.n)}</div><div class="state">${chip(x.s)}<span class="${x.note==="Guardado"?"saved":x.note.startsWith("No")?"fail":"saving"}">${x.note}</span></div></div>
+  <div class="qty"><button type="button" data-d="-1" aria-label="Restar una unidad de ${cap(it.n)}"${dis||(x.q===null||x.q<=0?" disabled":"")}>−</button>
+  <label class="sr" for="q-${k}">Cantidad de ${cap(it.n)}</label><input id="q-${k}" type="number" inputmode="numeric" min="0" max="9999" value="${x.q===null?"":x.q}" placeholder="cant."${dis}>
+  <button type="button" data-d="1" aria-label="Sumar una unidad de ${cap(it.n)}"${dis}>+</button></div></div>`}
+function visible(it){const x=st[key(it)]||{s:"NO",q:null};
+  if(it.c!==cat)return false;
+  if(q&&!norm(it.b+" "+it.n).includes(norm(q)))return false;
+  if(filt==="on")return x.s==="SI";if(filt==="off")return x.s!=="SI";if(filt==="nq")return x.q===null;return true}
+function render(){const L=ITEMS.filter(visible);let h="",b="";
+  L.forEach(it=>{if(it.b!==b){b=it.b;h+=`<div class="brand">${it.b}</div>`}h+=rowHTML(it)});
+  $("list").innerHTML=h||'<div class="msg">No hay perfumes con ese filtro.</div>';
+  const on=ITEMS.filter(it=>it.c===cat&&(st[key(it)]||{}).s==="SI").length,tot=ITEMS.filter(it=>it.c===cat).length;
+  $("count").textContent=live?`${on} de ${tot} con stock en la página`:""}
+function setQ(k,v){const it=ITEMS.find(i=>key(i)===k),x=st[k];v=Math.max(0,Math.min(9999,Math.floor(v)));if(isNaN(v))return;
+  x.q=v;x.s=v>0?"SI":"NO";x.note="Guardando…";upd(k);
+  clearTimeout(timers[k]);timers[k]=setTimeout(async()=>{try{const d=await post({c:it.c,n:it.n,q:v});
+      if(d.ok){x.s=d.s;x.q=d.q;x.note="Guardado"}else{x.note="No se guardó: "+(d.error||"error");if(/PIN/.test(d.error||"")){authed=false;msg(d.error,true)}}}
+    catch(e){x.note="No se guardó: sin conexión"}upd(k)},700)}
+function upd(k){const el=document.querySelector(`.row[data-k="${CSS.escape(k)}"]`);if(!el)return;const it=ITEMS.find(i=>key(i)===k);
+  const t=document.createElement("div");t.innerHTML=rowHTML(it);const n=t.firstElementChild;
+  const a=document.activeElement,keepInput=a&&el.contains(a)&&a.tagName==="INPUT";
+  if(keepInput){el.querySelector(".state").innerHTML=n.querySelector(".state").innerHTML;el.querySelector('[data-d="-1"]').disabled=n.querySelector('[data-d="-1"]').disabled}
+  else el.replaceWith(n);
+  const on=ITEMS.filter(i=>i.c===cat&&(st[key(i)]||{}).s==="SI").length,tot=ITEMS.filter(i=>i.c===cat).length;$("count").textContent=`${on} de ${tot} con stock en la página`}
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;const k=b.closest(".row").dataset.k,x=st[k];setQ(k,(x.q||0)+Number(b.dataset.d))});
+$("list").addEventListener("change",e=>{if(e.target.tagName!=="INPUT")return;const k=e.target.closest(".row").dataset.k;if(e.target.value==="")return;setQ(k,Number(e.target.value))});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("pinform").addEventListener("submit",e=>{e.preventDefault();const p=$("pin").value.trim();if(p)login(p)});
+load().then(()=>{if(pin&&API)login(pin)});
+</script>
+</body>
+</html>

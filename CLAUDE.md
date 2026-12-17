@@ -50,3 +50,10 @@ rehace las fotos solo (no hace falta pedirle nada). Si no, después de agregar f
 - Detalle de producto: "Te puede gustar" (4 parecidos en stock de la misma categoría: misma primera palabra, misma marca, precio cercano; función similar() en template).
 - Botón de WhatsApp en la barra fija (al lado del carrito), sin botón flotante. Botón "volver arriba" abajo a la derecha. Encabezado compacto en celular (sin el texto de presentación). "Ocultar sin stock" solo aparece si la categoría tiene productos sin stock.
 - WhatsApp de pedidos: dos opciones al enviar el pedido: Ana 5492612420544 (WA) y Juan Cruz 5492616812944 (WA2). El botón "Enviar" de la barra del pedido abre el pedido para elegir. Las consultas (barra y detalle) van a Ana.
+
+## Stock en vivo y /admin (desde 17/12/2026)
+- `/admin` (site/admin/index.html, generado por build.py desde src/admin.html): Juan Cruz (cuenta propia, GitHub juancruzruffa) y la dueña cargan la CANTIDAD de cada original y extracto con un PIN. Sin enlace desde la página, noindex.
+- Habla con `tools/stockApi.gs`, publicado como aplicación web desde el Apps Script de la planilla (Ejecutar como: yo; acceso: cualquier usuario). PIN en Propiedades del script (`PIN`). Su enlace va en `STOCK_API` de data.js (vacío = todo funciona como antes, solo con data.js).
+- Columna H "CANTIDAD" en ÁRABES ORIGINALES y EXTRACTOS 60ML. Al guardar una cantidad el script pone G en SI (>0) o NO (0).
+- La página lee G de la planilla al abrirse (loader al final de template.html; el script principal es `<script type="text/plain" id="app">` y corre después) y pisa OUT_A, SOON_A y el ok de EXT. Guarda la última respuesta en localStorage y, si cambió, recarga una vez por sesión.
+- Al marcar stock a mano (pedidos por chat): cambiar G como siempre y, si la fila tiene CANTIDAD, ponerla en 0 al sacar del stock, para que no queden desparejas.

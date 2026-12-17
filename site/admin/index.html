@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stock · Aurora Perfumes</title>
+<link rel="icon" href="../logo.png">
+<style>
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--verde:#385031;--bosque:#1E2A1B;--marfil:#FBFAF7;--lino:#E5E2DA;--ambar:#B39A6B;--oro:#D9C49A;--texto:#1E2A1B;--suave:#4A5A45;--ok:#2f6b3a;--no:#a8261d;--linea:#d9d4c8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfil);color:var(--texto);font-family:Montserrat,Arial,sans-serif;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--verde);color:var(--marfil);padding:12px 16px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:860px;margin:0 auto}
+h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.02em}
+h1 span{color:var(--oro);font-weight:600}
+.pinbox{display:flex;gap:6px;align-items:center}
+.pinbox input{width:96px;height:38px;border-radius:999px;border:1px solid var(--oro);background:transparent;color:var(--marfil);padding:0 14px;font:inherit;letter-spacing:.2em}
+.pinbox input::placeholder{color:#cfd6c8;letter-spacing:0}
+.btn{height:38px;border-radius:999px;border:0;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--oro);color:var(--bosque)}
+.btn.ghost{background:transparent;color:var(--marfil);border:1px solid var(--oro)}
+.bar{max-width:860px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.tabs button{height:34px;border:0;border-radius:999px;background:transparent;color:var(--marfil);font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--marfil);color:var(--verde)}
+.search{flex:1 1 180px;height:38px;border-radius:999px;border:0;padding:0 16px;font:inherit;min-width:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{height:32px;border-radius:999px;border:1px solid var(--oro);background:transparent;color:var(--marfil);font:inherit;font-size:13px;font-weight:600;padding:0 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--oro);color:var(--bosque)}
+main{max-width:860px;margin:0 auto;padding:12px 16px 80px}
+.msg{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--lino);color:var(--texto);line-height:1.45}
+.msg.err{background:#f6dcd8;color:#6d1a13}
+.brand{margin:18px 0 6px;font-size:12px;font-weight:700;letter-spacing:.25em;color:#7d6a43}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.row img,.row .ph{width:52px;height:52px;border-radius:12px;object-fit:contain;background:#fff;flex-shrink:0;border:1px solid var(--lino)}
+.row .ph{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--suave);font-size:13px}
+.info{flex:1;min-width:0}
+.name{font-weight:700;font-size:15px;line-height:1.25}
+.state{margin-top:4px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.chip.on{background:#e3efe4;color:var(--ok)}
+.chip.off{background:#f6dcd8;color:var(--no)}
+.chip.soon{background:#efe7d6;color:#6b5527}
+.saving{color:var(--suave)}
+.saved{color:var(--ok)}
+.fail{color:var(--no)}
+.qty{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--marfil);font-size:22px;font-weight:700;color:var(--verde);cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty input{width:56px;height:44px;border-radius:12px;border:1px solid var(--linea);text-align:center;font:inherit;font-size:18px;font-weight:700;color:var(--texto)}
+.qty input:disabled{background:var(--lino)}
+.qty input::placeholder{font-size:12px;font-weight:500;color:#9a9a8e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.count{color:var(--suave);font-size:13px;margin:10px 0 0}
+@media (max-width:520px){.row{gap:10px;padding:10px}.row img,.row .ph{width:44px;height:44px}.qty button{width:40px}.qty input{width:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Aurora <span>· Stock</span></h1>
+    <form class="pinbox" id="pinform" autocomplete="off">
+      <label class="sr" for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+      <button class="btn" type="submit" id="pinbtn">Entrar</button>
+    </form>
+  </div>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Categoría">
+      <button type="button" data-c="A" aria-pressed="true">Originales</button>
+      <button type="button" data-c="E" aria-pressed="false">Extractos</button>
+    </div>
+    <label class="sr" for="q">Buscar</label>
+    <input class="search" id="q" type="search" placeholder="Buscar perfume o marca">
+  </div>
+  <div class="bar filters" role="group" aria-label="Filtrar">
+    <button type="button" data-f="all" aria-pressed="true">Todos</button>
+    <button type="button" data-f="on" aria-pressed="false">En la página</button>
+    <button type="button" data-f="off" aria-pressed="false">Sin stock</button>
+    <button type="button" data-f="nq" aria-pressed="false">Sin cantidad cargada</button>
+  </div>
+</header>
+<main>
+  <div id="msg"></div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</main>
+<script>
+const API="";
+const ITEMS=[{"c": "A", "b": "AFNAN", "n": "9 AM DIVE", "img": "9am-dive"}, {"c": "A", "b": "AFNAN", "n": "9 PM", "img": "9pm"}, {"c": "A", "b": "AFNAN", "n": "9 PM NIGHT OUT", "img": "9pm-night-out"}, {"c": "A", "b": "AFNAN", "n": "9 PM REBEL", "img": "9pm-rebel"}, {"c": "A", "b": "AL HARAMAIN", "n": "AMBER OUD AQUA DUBAI", "img": "amber-oud-aqua-dubai"}, {"c": "A", "b": "AL HARAMAIN", "n": "AMBER OUD GOLD EDITION", "img": "amber-oud-gold"}, {"c": "A", "b": "ARMAF", "n": "CHECKMATE KING", "img": "checkmate-king"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT ELITE", "img": "club-de-nuit-elite"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT ICONIC", "img": "cdn-iconic"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT INTENSE MAN", "img": "cdn-intense-man"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT MALEKA", "img": "cdn-maleka"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT PRECIEUX I", "img": "cdn-precieux-i"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT SILLAGE", "img": "cdn-sillage"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT UNTOLD", "img": "cdn-untold"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT URBAN MAN ELIXIR", "img": "cdn-urban-man-elixir"}, {"c": "A", "b": "ARMAF", "n": "CLUB DE NUIT WOMAN", "img": "cdn-woman"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY AQUA", "img": "odyssey-aqua"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY ARTISTO", "img": "odyssey-artisto"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY BAHAMAS", "img": "odyssey-bahamas"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY CANDEE", "img": "odyssey-candee"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY HOMME WHITE", "img": "odyssey-homme-white"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY LIMONI FRESH", "img": "odyssey-limoni-fresh"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY MANDARIN SKY", "img": "odyssey-mandarin-sky"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY MANDARIN SKY ELIXIR", "img": "odyssey-mandarin-sky-elixir"}, {"c": "A", "b": "ARMAF", "n": "ODYSSEY MEGA", "img": "odyssey-mega"}, {"c": "A", "b": "ARMANI", "n": "STRONGER WITH YOU INTENSELY", "img": "swy-intensely"}, {"c": "A", "b": "BHARARA", "n": "KING", "img": "king"}, {"c": "A", "b": "CALVIN KLEIN", "n": "CK BE", "img": "ck-be"}, {"c": "A", "b": "DIOR", "n": "SAUVAGE EDT", "img": "sauvage-edt"}, {"c": "A", "b": "EMPER", "n": "STALLION 53", "img": "stallion-53"}, {"c": "A", "b": "FRENCH AVENUE", "n": "AETHER EXTRAIT", "img": "aether-extrait"}, {"c": "A", "b": "FRENCH AVENUE", "n": "ATLANTIS EXTRAIT", "img": "atlantis-extrait"}, {"c": "A", "b": "FRENCH AVENUE", "n": "GHOST SPECTRE", "img": "ghost-spectre"}, {"c": "A", "b": "FRENCH AVENUE", "n": "LIQUID BRUN", "img": "liquid-brun"}, {"c": "A", "b": "FRENCH AVENUE", "n": "VULCAN FEU", "img": "vulcan-feu"}, {"c": "A", "b": "JEAN PAUL GAULTIER", "n": "LE MALE ELIXIR", "img": "le-male-elixir"}, {"c": "A", "b": "LATTAFA", "n": "ANGHAM", "img": "angham"}, {"c": "A", "b": "LATTAFA", "n": "ASAD", "img": "asad"}, {"c": "A", "b": "LATTAFA", "n": "ASAD BOURBON", "img": "asad-bourbon"}, {"c": "A", "b": "LATTAFA", "n": "ASAD ELIXIR", "img": "asad-elixir"}, {"c": "A", "b": "LATTAFA", "n": "ATLAS", "img": "atlas"}, {"c": "A", "b": "LATTAFA", "n": "BADEE AL OUD HONOR & GLORY", "img": "badee-al-oud"}, {"c": "A", "b": "LATTAFA", "n": "BADEE AL OUD SUBLIME", "img": "badee-sublime"}, {"c": "A", "b": "LATTAFA", "n": "ECLAIRE", "img": "eclaire"}, {"c": "A", "b": "LATTAFA", "n": "FAKHAR BLACK", "img": "fakhar-black"}, {"c": "A", "b": "LATTAFA", "n": "HAYA", "img": "haya"}, {"c": "A", "b": "LATTAFA", "n": "KHAMRAH CLASICO", "img": "khamrah-clasico"}, {"c": "A", "b": "LATTAFA", "n": "KHAMRAH QAHWA", "img": "khamrah-qahwa"}, {"c": "A", "b": "LATTAFA", "n": "KHAMRAH WAHA", "img": "khamrah-waha"}, {"c": "A", "b": "LATTAFA", "n": "KIT ART OF UNIVERSE", "img": "kit-art-of-universe"}, {"c": "A", "b": "LATTAFA", "n": "MAYAR", "img": "mayar"}, {"c": "A", "b": "LATTAFA", "n": "MAYAR CHERRY INTENSE", "img": "mayar-cherry-intense"}, {"c": "A", "b": "LATTAFA", "n": "TERIAQ INTENSE", "img": "teriaq-intense"}, {"c": "A", "b": "LATTAFA", "n": "THE KINGDOM", "img": "the-kingdom"}, {"c": "A", "b": "LATTAFA", "n": "THE KINGDOM FEMME", "img": "the-kingdom-femme"}, {"c": "A", "b": "LATTAFA", "n": "VICTORIA", "img": "victoria"}, {"c": "A", "b": "LATTAFA", "n": "VINTAGE RADIO", "img": "vintage-radio"}, {"c": "A", "b": "LATTAFA", "n": "YARA CANDY", "img": "yara-candy"}, {"c": "A", "b": "LATTAFA", "n": "YARA ELIXIR", "img": "yara-elixir"}, {"c": "A", "b": "LATTAFA", "n": "YARA ROSA", "img": "yara-rosa"}, {"c": "A", "b": "LATTAFA", "n": "YARA TOUS", "img": "yara-tous"}, {"c": "A", "b": "MAISON ALHAMBRA", "n": "JEAN LOWE INMORTAL", "img": "jean-lowe"}, {"c": "A", "b": "MAISON ALHAMBRA", "n": "PHILOS PURA", "img": "philos-pura"}, {"c": "A", "b": "MAISON ALHAMBRA", "n": "SALVO", "img": "salvo"}, {"c": "A", "b": "MAISON ALHAMBRA", "n": "SCEPTRE MALACHITE", "img": "sceptre-malachite"}, {"c": "A", "b": "RASASI", "n": "HAWAS DIVA", "img": "hawas-diva"}, {"c": "A", "b": "RASASI", "n": "HAWAS ECLAT", "img": "hawas-eclat"}, {"c": "A", "b": "RASASI", "n": "HAWAS FIRE", "img": "hawas-fire"}, {"c": "A", "b": "RASASI", "n": "HAWAS FOR HIM", "img": "hawas-for-him"}, {"c": "A", "b": "RASASI", "n": "HAWAS ICE", "img": "hawas-ice"}, {"c": "A", "b": "RASASI", "n": "HAWAS KOBRA", "img": "hawas-kobra"}, {"c": "A", "b": "RASASI", "n": "HAWAS MALIBU", "img": "hawas-malibu"}, {"c": "A", "b": "RASASI", "n": "HAWAS REINA", "img": "hawas-reina"}, {"c": "A", "b": "RASASI", "n": "HAWAS TROPICAL", "img": "hawas-tropical"}, {"c": "A", "b": "RASASI", "n": "HAWAS VERDE", "img": "hawas-verde"}, {"c": "A", "b": "RAYHAAN", "n": "AQUATICA", "img": "aquatica"}, {"c": "A", "b": "RAYHAAN", "n": "ELIXIR", "img": "rayhaan-elixir"}, {"c": "A", "b": "RAYHAAN", "n": "ITALIA", "img": "italia"}, {"c": "A", "b": "RAYHAAN", "n": "NOCTURNO ELIXIR", "img": "nocturno-elixir-2"}, {"c": "A", "b": "RAYHAAN", "n": "PACIFIC AURA", "img": "pacific-aura"}, {"c": "A", "b": "RAYHAAN", "n": "TROPICAL VIBE", "img": "tropical-vibe"}, {"c": "A", "b": "RAYHAAN", "n": "VALHALLA", "img": ""}, {"c": "A", "b": "RAYHAAN", "n": "WOLF", "img": "wolf"}, {"c": "A", "b": "RIIFFS", "n": "MOMENTO EXTRAIT", "img": "momento-extrait"}, {"c": "A", "b": "VALENTINO", "n": "BORN IN ROMA INTENSE", "img": "born-in-roma-intense"}, {"c": "A", "b": "VERSACE", "n": "EROS FLAME", "img": "eros-flame"}, {"c": "A", "b": "XERJOFF", "n": "ERBA PURA", "img": "erba-pura"}, {"c": "E", "b": "AFNAN", "n": "9 PM", "img": "ext-199XyGZxYcOH6NLeUHsJUpMHAM_lgordb"}, {"c": "E", "b": "AFNAN", "n": "9 PM NIGHT OUT", "img": "ext-10V8pXp8yxV-9pGRJJKwEeA3NIRtmEAa0"}, {"c": "E", "b": "AFNAN", "n": "9 PM REBEL", "img": ""}, {"c": "E", "b": "AL HARAMAIN", "n": "AMBER OUD DUBAI NIGHT", "img": "ext-1tUiW3i0YZREu5eNs-9u8Ere26_GIsEvZ"}, {"c": "E", "b": "AL HARAMAIN", "n": "AMBER OUD GOLD", "img": "ext-1ncS1hPF-dYgtLbz0teyY3j8MCfWngDpW"}, {"c": "E", "b": "ANTONIO BANDERAS", "n": "KING OF SEDUCTION", "img": "ext-1QwUp-8koZWCsfW9_R01hiaIpWUiGmiH3"}, {"c": "E", "b": "ARIANA GRANDE", "n": "CLOUD", "img": ""}, {"c": "E", "b": "ARMAF", "n": "CLUB DE NUIT INTENSE MAN", "img": "ext-1U-Npt5z4-66seCXbwRfwfKKLGocv1oi3"}, {"c": "E", "b": "ARMAF", "n": "CLUB DE NUIT UNTOLD", "img": ""}, {"c": "E", "b": "ARMAF", "n": "ODYSSEY MANDARIN SKY", "img": "ext-odyssey-mandarin-sky"}, {"c": "E", "b": "ARMAF", "n": "ODYSSEY MANDARIN SKY ELIXIR", "img": "ext-1a8eWIOFxlXhv14JMOUhdH_Tg8Qod9AHu"}, {"c": "E", "b": "ARMANI", "n": "ACQUA DI GIÒ PROFUMO", "img": "ext-1lQ6YsvQNxNWCaar_HAJDjHv-1K3WXX2f"}, {"c": "E", "b": "ARMANI", "n": "ARMANI CODE", "img": "ext-1ywcye-Q95IemvC0uLRx4gJV6YVtvh1C3"}, {"c": "E", "b": "ARMANI", "n": "SÌ", "img": "ext-1AtYcbArpiD6OzMJgYwPdz7gHdTRsqH35"}, {"c": "E", "b": "ARMANI", "n": "POWER OF YOU", "img": "ext-1ki8wkj8Wb0CSUafT5edY_h5LtxV_EQef"}, {"c": "E", "b": "ARMANI", "n": "STRONGER WITH YOU INTENSELY", "img": "ext-1mEVvq4OvdkWqNGJeOmsUrzSpd5UaWQ7I"}, {"c": "E", "b": "ARMANI", "n": "ACQUA DI GIOIA", "img": "ext-1MWIwsLTze2Eckw1Fcbh9_tQLF8eT1rxk"}, {"c": "E", "b": "ARMANI", "n": "MY WAY", "img": ""}, {"c": "E", "b": "AZZARO", "n": "THE MOST WANTED", "img": "ext-1Qbl3cpaTNswr8S5wG3hEXy4OJ5Uc4Fn4"}, {"c": "E", "b": "BHARARA", "n": "KING", "img": "ext-1weDlG_2qX0VTRXfbeQFJCusIDb9l839A"}, {"c": "E", "b": "BURBERRY", "n": "GODDESS", "img": "ext-goddess"}, {"c": "E", "b": "BURBERRY", "n": "HER", "img": "ext-1bikoPkC-LyvLd7-dHlQCJ7IZ5MS30rhZ"}, {"c": "E", "b": "BVLGARI", "n": "MAN IN BLACK", "img": "ext-1mr7-qzdI9ldovtxyGldgLcunmUQtrV20"}, {"c": "E", "b": "CACHAREL", "n": "AMOR AMOR", "img": "ext-1DhLu1ItpElfrTf7zFAlrFJ6inNJT7TIt"}, {"c": "E", "b": "CALVIN KLEIN", "n": "EUPHORIA", "img": "ext-1U8A9fpCjcd6WKmtiIO7Bs9LccBr2Tq_1"}, {"c": "E", "b": "CALVIN KLEIN", "n": "CK ONE", "img": "ext-1zB_q9aw_aLSAAJApSbd8DzFPCb5uLfiM"}, {"c": "E", "b": "CALVIN KLEIN", "n": "ETERNITY", "img": ""}, {"c": "E", "b": "CAROLINA HERRERA", "n": "212 VIP BLACK", "img": "ext-1w2CulQnQQHD9P0K_1CPJjG0mu5Q8xR2U"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "212 MEN", "img": ""}, {"c": "E", "b": "CAROLINA HERRERA", "n": "212 VIP", "img": ""}, {"c": "E", "b": "CAROLINA HERRERA", "n": "CH MEN", "img": "ext-1eQrsMs9e8evSUdi1JnmmC9vAJW0vw3Su"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "BAD BOY", "img": "ext-14QLruzbC0xjH6AZZVNGrig6b1ByIR4Rl"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "GOOD GIRL", "img": ""}, {"c": "E", "b": "CAROLINA HERRERA", "n": "GOOD GIRL SUPREME", "img": "ext-1KJXivpaIKvPk7h5ozyW5WQmE0oUyitfx"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "VERY GOOD GIRL", "img": "ext-14UtOJEaa_ZhHufY-UPl0iJJ0D30xGg-x"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "GOOD GIRL BLUSH", "img": "ext-1RgMDyQP_-Wrff_BjCOZb2DLz-gpises5"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "212 SEXY", "img": "ext-1O_FfeHK-TbFOeLQ2iO8svh-2eP4nbDX0"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "LA BOMBA", "img": "ext-1Bkdi7WtL2I6auWttHIY53wRNTeknBjHV"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "GOOD GIRL GLORIOUS GOLD", "img": "ext-gg-glorious-gold"}, {"c": "E", "b": "CAROLINA HERRERA", "n": "212 VIP ROSÉ", "img": "ext-1VadXtes6k5w-BwdOo-dW71n3bjrSnQdh"}, {"c": "E", "b": "CHANEL", "n": "N°5", "img": "ext-chanel-n5"}, {"c": "E", "b": "CHANEL", "n": "BLEU DE CHANEL", "img": "ext-19qWNsFS5MHwIIcGXfyjQjN4zVLtLPCA3"}, {"c": "E", "b": "DIOR", "n": "SAUVAGE EDT", "img": "ext-1CU_Bntgz7GCDZZB4n9Y_PHmhs78prsYi"}, {"c": "E", "b": "DIOR", "n": "DIOR HOMME PARFUM", "img": "ext-1uE-8M09iRsnyELrgphM8k2FumL8IgnHc"}, {"c": "E", "b": "DIOR", "n": "FAHRENHEIT", "img": "ext-1iVehMlxFGKSPhnCNkWslHsLVi6rrPzOg"}, {"c": "E", "b": "DIOR", "n": "MISS DIOR", "img": ""}, {"c": "E", "b": "DOLCE & GABBANA", "n": "THE ONE", "img": "ext-1BygqtfPTs62n67DNCyrzxMeqfaXwW3hS"}, {"c": "E", "b": "DOLCE & GABBANA", "n": "LIGHT BLUE MASC", "img": "ext-1Pfkpb5mo7B11xF2fAqL-zabehQf2dZya"}, {"c": "E", "b": "DOLCE & GABBANA", "n": "LIGHT BLUE MUJER", "img": ""}, {"c": "E", "b": "DOLCE & GABBANA", "n": "THE ONLY ONE", "img": "ext-1VaNY7McrCd9EidlWIGKM6Nc37sURUOao"}, {"c": "E", "b": "DOLCE & GABBANA", "n": "DEVOTION INTENSE", "img": "ext-1WaEZqY4JFPmVkJP94A54fIcfb6MctwiG"}, {"c": "E", "b": "FRENCH AVENUE", "n": "LIQUID BRUN", "img": "ext-1Inm9ElLLEl_3uNwDNM_HeEsF1AvXRk-w"}, {"c": "E", "b": "GIVENCHY", "n": "L'INTERDIT ROUGE", "img": "ext-linterdit-rouge"}, {"c": "E", "b": "GIVENCHY", "n": "GENTLEMAN SOCIETY", "img": "ext-1D1wo8YB916oVsg3RIzgjvZ_KR4GB9UfE"}, {"c": "E", "b": "GIVENCHY", "n": "ANGE OU DÉMON", "img": ""}, {"c": "E", "b": "ISSEY MIYAKE", "n": "L'EAU D'ISSEY POUR HOMME", "img": "ext-1hYr5qTqBo4xnZ9nOofjo-7lW7himNvx4"}, {"c": "E", "b": "ISSEY MIYAKE", "n": "L'EAU D'ISSEY MUJER", "img": "ext-1Kg1scFK1W4hr7mV0HJ6Qcfs3h-bUasUr"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "ULTRA MALE", "img": "ext-1U49QVOEBq5EXg42MCcGqXzKhXn2dwqpj"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "LE BEAU", "img": "ext-1TaTgynBlixhN6KS5Lonf8bcw4ygX6Cek"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "LE MALE", "img": "ext-1EkZ9QuhEu--s4ISEOS9QFpIZRmRm6pIX"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "LE MALE ELIXIR", "img": "ext-1IAnGdaAcOXY8yGFL2ljGV1kw1s_j9Ah5"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "LE MALE ELIXIR ABSOLU", "img": "ext-1V0icAolPLjlvDEAhKKU5OKsQD8b4a-bi"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "LE MALE LE PARFUM", "img": "ext-1ahRVtp1LA-AF8u057Sbu51y9ZfROM3fU"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "SCANDAL POUR HOMME", "img": "ext-1duUJxmVnjS6jauGFvhM-cl2apCPbK_kS"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "SCANDAL MUJER", "img": "ext-1LdqREBWU5PbH8e7oLvir0EwHDV_Xm_XQ"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "LE BEAU PARADISE GARDEN", "img": "ext-1v9WC_tf_vuzttydTibPY9-kILE971fZb"}, {"c": "E", "b": "JEAN PAUL GAULTIER", "n": "SCANDAL ABSOLU", "img": "ext-scandal-absolu"}, {"c": "E", "b": "KENZO", "n": "KENZO HOMME", "img": "ext-1XDecrEsx8syihMfM18anIdgR4djNj7UO"}, {"c": "E", "b": "KENZO", "n": "FLOWER BY KENZO", "img": ""}, {"c": "E", "b": "LANCÔME", "n": "LA VIE EST BELLE", "img": "ext-1u2W7_r5NtvcrdKTReswwoMhFCAYHQyFk"}, {"c": "E", "b": "LANCÔME", "n": "LA VIE EST BELLE ELIXIR", "img": "ext-14Gyo4hH-Rg_BTSSHu_Pnp3TdMKBxE0DD"}, {"c": "E", "b": "LATTAFA", "n": "YARA ROSA", "img": "ext-1Y751KVUpBEpRYvW5RGtzpveUCsxpNWZR"}, {"c": "E", "b": "LATTAFA", "n": "YARA ELIXIR", "img": "ext-1CcqP-ZMs93isAoAApvrXiE9Xu3htOLyL"}, {"c": "E", "b": "LATTAFA", "n": "YARA CANDY", "img": "ext-1hMfzXREtej7UFD9UKEw9mAYvk2-v8Bm1"}, {"c": "E", "b": "LATTAFA", "n": "ÉCLAIRE", "img": "ext-1bHFpjTpW7ETSDJ9Bka_27Kw_s_SjR5f5"}, {"c": "E", "b": "LATTAFA", "n": "SUBLIME", "img": "ext-1wXgSpaANWJsM1HbPJAKiowh_7NIYhr93"}, {"c": "E", "b": "LATTAFA", "n": "BADEE AL OUD NOBLE BLUSH", "img": "ext-1bbK0VessgguUwRGRbSH3n0WKGf6VnFOR"}, {"c": "E", "b": "LATTAFA", "n": "ATLAS", "img": "ext-1QTKtdE4kVGTPYOddv84ngj2pwYEaKI2B"}, {"c": "E", "b": "LATTAFA", "n": "KHAMRAH WAHA", "img": "ext-1IeaxAmcp1KQ1SG5h7AcTOh1ouAKvVxxp"}, {"c": "E", "b": "LATTAFA", "n": "KHAMRAH QAHWA", "img": "ext-1eztyJKyhfaMpoatabWSneU_zWIyp86Fc"}, {"c": "E", "b": "LATTAFA", "n": "BADEE AL OUD HONOR & GLORY", "img": "ext-1zEd1OehSR0q5qXUy-_okRA5tUwjNyUXE"}, {"c": "E", "b": "LATTAFA", "n": "ASAD BOURBON", "img": ""}, {"c": "E", "b": "LATTAFA", "n": "BADEE AL OUD FOR GLORY", "img": ""}, {"c": "E", "b": "LOUIS VUITTON", "n": "OMBRE NOMADE", "img": "ext-1hkWoolXoBuous_WCRJ50Tz0O19a09X3f"}, {"c": "E", "b": "LOUIS VUITTON", "n": "IMAGINATION", "img": "ext-1mz_70dKGgMrsv6UNRlgRir8TFS3FGv2V"}, {"c": "E", "b": "LOUIS VUITTON", "n": "AFTERNOON SWIM", "img": "ext-afternoon-swim"}, {"c": "E", "b": "MAISON FRANCIS KURKDJIAN", "n": "BACCARAT ROUGE 540", "img": "ext-1hhqln2MkJ21Y2kASATfbZ3aZuSxKrxjd"}, {"c": "E", "b": "MONTALE", "n": "ARABIANS TONKA", "img": "ext-1s4QKmA6sfo2iKKfXYwGtPNNCJMbDN6Ng"}, {"c": "E", "b": "MOSCHINO", "n": "TOY BOY", "img": "ext-toy-boy"}, {"c": "E", "b": "MOSCHINO", "n": "TOY 2", "img": ""}, {"c": "E", "b": "MOSCHINO", "n": "TOY 2 BUBBLE GUM", "img": ""}, {"c": "E", "b": "MUGLER", "n": "ALIEN", "img": "ext-1ZVMW4mY8H71JjwBj6keumYGbYHDHHpF_"}, {"c": "E", "b": "MUGLER", "n": "ANGEL NOVA", "img": "ext-1KRSqJ1vH9VKvbr3OQeIWB6P3Rx8Y74GA"}, {"c": "E", "b": "MUGLER", "n": "ANGEL FANTASM", "img": "ext-1DH855sukDw-kTwE8JntSqTP9jjO2hV7J"}, {"c": "E", "b": "PACO RABANNE", "n": "1 MILLION", "img": "ext-134eHb5U5-2bi6VtO0vDJtaw-EZH6ZAXg"}, {"c": "E", "b": "PACO RABANNE", "n": "1 MILLION ELIXIR", "img": "ext-1-million-elixir"}, {"c": "E", "b": "PACO RABANNE", "n": "PHANTOM", "img": "ext-1ZVJUS5tcU9jPxS9ybO38t2u_ccCvKhTT"}, {"c": "E", "b": "PACO RABANNE", "n": "INVICTUS VICTORY ELIXIR", "img": "ext-1C5MXkpKomkGftGKMde1eT4JXb_QoCw8C"}, {"c": "E", "b": "PACO RABANNE", "n": "INVICTUS ELIXIR", "img": "ext-1SRTrelGI8zvBjdyrnPozYvtghv_7FVoD"}, {"c": "E", "b": "PACO RABANNE", "n": "INVICTUS EDT", "img": ""}, {"c": "E", "b": "PACO RABANNE", "n": "INVICTUS PLATINUM", "img": ""}, {"c": "E", "b": "PACO RABANNE", "n": "BLACK XS APHRODISIAQUE", "img": "ext-1AZuJAVbb9ch2pZZLv1BCDGKqysjcebb6"}, {"c": "E", "b": "PACO RABANNE", "n": "BLACK XS MUJER", "img": "ext-1TaK89noalBoI0pK9FHxR7mpzAl0c4QHf"}, {"c": "E", "b": "PACO RABANNE", "n": "BLACK XS", "img": "ext-black-xs"}, {"c": "E", "b": "PACO RABANNE", "n": "PURE XS FOR HER", "img": ""}, {"c": "E", "b": "PACO RABANNE", "n": "LADY MILLION", "img": "ext-lady-million"}, {"c": "E", "b": "PACO RABANNE", "n": "OLYMPÉA", "img": "ext-1Td_7ahSju8KKkPNC7K2YLH8auH4q9Rh-"}, {"c": "E", "b": "PACO RABANNE", "n": "FAME", "img": "ext-1ANDqB5JcocyzMOgv6wjLN8nIWialo9hB"}, {"c": "E", "b": "PACO RABANNE", "n": "FAME IN LOVE", "img": "ext-1B9qxQ-W_h8tCrzrz3LJCtAHIYBXWFoE_"}, {"c": "E", "b": "PARFUMS DE MARLY", "n": "LAYTON EXCLUSIF", "img": "ext-layton-exclusif"}, {"c": "E", "b": "PARFUMS DE MARLY", "n": "DELINA", "img": "ext-delina"}, {"c": "E", "b": "RASASI", "n": "HAWAS FOR HIM", "img": "ext-1fJQC8Eg13CNncbh51aqHnpgsruVYe3cE"}, {"c": "E", "b": "TOM FORD", "n": "TOBACCO VANILLE", "img": "ext-1-bvVc2copIYqYHj3MXJowRnqvc1jcjyl"}, {"c": "E", "b": "TOM FORD", "n": "OMBRE LEATHER", "img": "ext-19M6-e6d2PYhaaf_CJTwWZtd-UW0id995"}, {"c": "E", "b": "TOM FORD", "n": "LOST CHERRY", "img": "ext-1YMnTBEz5qIuSwaJd5nk56LZ2zVfz3GOE"}, {"c": "E", "b": "VALENTINO", "n": "BORN IN ROMA INTENSE", "img": "ext-122f3SZkiro8ldo8pMHIDQA9XiTwqWuEq"}, {"c": "E", "b": "VALENTINO", "n": "BORN IN ROMA EXTRADOSE", "img": "ext-born-in-roma-extradose"}, {"c": "E", "b": "VALENTINO", "n": "DONNA BORN IN ROMA", "img": "ext-1xyd111CO4QVJxaRct0j-k5cfs3ZgQ77i"}, {"c": "E", "b": "VERSACE", "n": "EROS", "img": "ext-eros"}, {"c": "E", "b": "VERSACE", "n": "EROS FLAME", "img": "ext-19yCl7UXr9UYl0xQ8hp5GcmeRCKWtTHnu"}, {"c": "E", "b": "VICTORIA'S SECRET", "n": "BOMBSHELL", "img": ""}, {"c": "E", "b": "VIKTOR & ROLF", "n": "BONBON", "img": ""}, {"c": "E", "b": "XERJOFF", "n": "AMBER GOLD", "img": "ext-amber-gold"}, {"c": "E", "b": "XERJOFF", "n": "ERBA PURA", "img": "ext-1A1AFEHo5CQdL3BL8lotiU-cCqhfygx5Y"}, {"c": "E", "b": "XERJOFF", "n": "NAXOS", "img": ""}, {"c": "E", "b": "YVES SAINT LAURENT", "n": "MYSLF ABSOLU", "img": "ext-1Mm7RYs__Eu-QeJPzeEhxsSt2llmbg-kI"}, {"c": "E", "b": "YVES SAINT LAURENT", "n": "MYSLF EDP", "img": "ext-1LRPlvTaRWFNNq-xEb3rILF3VcTSqhJYr"}, {"c": "E", "b": "YVES SAINT LAURENT", "n": "BLACK OPIUM", "img": "ext-1NK8VXLJiN_XVJfLHDtBVevRuI7VTgdt0"}, {"c": "E", "b": "YVES SAINT LAURENT", "n": "LIBRE", "img": "ext-libre"}];
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const cap=s=>s.toLowerCase().replace(/(^|[\s(&'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ml|Edp|Edt|Am|Pm|Ck)\b/g,m=>m.toUpperCase());
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let cat="A",filt="all",q="",pin=LS.get("aurora-pin",""),authed=false,live=null;
+const st={};      // "c|n" -> {s:"SI"/"NO"/"PRÓXIMAMENTE", q:number|null, note:""}
+const timers={};
+function msg(t,err){$("msg").innerHTML=t?`<div class="msg${err?" err":""}">${t}</div>`:""}
+function key(it){return it.c+"|"+it.n}
+async function load(){
+  if(!API){msg("Todavía falta conectar la planilla: hay que publicar el script de stock (tools/stockApi.gs) y pasar su enlace.",true);render();return}
+  msg("Cargando stock de la planilla…");
+  try{const r=await fetch(API);const d=await r.json();if(!d.ok)throw 0;live=d;
+    ITEMS.forEach(it=>{const s=(it.c==="A"?d.A:d.E)[it.n],qq=(it.c==="A"?d.QA:d.QE)[it.n];st[key(it)]={s:s||"NO",q:qq===undefined?null:qq,note:""}});
+    msg(authed?"":"Ingresá el PIN para poder cambiar cantidades.");
+  }catch(e){msg("No pude leer el stock de la planilla. Revisá la conexión y recargá la página.",true)}
+  render()}
+async function post(body){const r=await fetch(API,{method:"POST",body:JSON.stringify(Object.assign({pin},body))});return r.json()}
+async function login(p){pin=p;msg("Verificando PIN…");
+  try{const d=await post({check:1});if(d.ok){authed=true;LS.set("aurora-pin",p);$("pin").value="";$("pinform").innerHTML=`<button class="btn ghost" type="button" id="out">Salir</button>`;$("out").onclick=()=>{LS.set("aurora-pin","");location.reload()};msg("");render()}
+    else{authed=false;msg(d.error||"PIN incorrecto",true)}}
+  catch(e){msg("No pude verificar el PIN. Probá de nuevo.",true)}}
+function chip(s){return s==="SI"?'<span class="chip on">En la página</span>':s&&s.startsWith("PR")?'<span class="chip soon">Próximamente</span>':'<span class="chip off">Sin stock · oculto</span>'}
+function rowHTML(it){const k=key(it),x=st[k]||{s:"NO",q:null,note:""};const dis=!authed||!API?" disabled":"";
+  const img=it.img?`<img src="../img/${it.img}.jpg" alt="" loading="lazy">`:`<div class="ph" aria-hidden="true">${cap(it.n).split(" ").map(w=>w[0]).slice(0,2).join("")}</div>`;
+  return `<div class="row" data-k="${k}">${img}<div class="info"><div class="name">${cap(it.n)}</div><div class="state">${chip(x.s)}<span class="${x.note==="Guardado"?"saved":x.note.startsWith("No")?"fail":"saving"}">${x.note}</span></div></div>
+  <div class="qty"><button type="button" data-d="-1" aria-label="Restar una unidad de ${cap(it.n)}"${dis||(x.q===null||x.q<=0?" disabled":"")}>−</button>
+  <label class="sr" for="q-${k}">Cantidad de ${cap(it.n)}</label><input id="q-${k}" type="number" inputmode="numeric" min="0" max="9999" value="${x.q===null?"":x.q}" placeholder="cant."${dis}>
+  <button type="button" data-d="1" aria-label="Sumar una unidad de ${cap(it.n)}"${dis}>+</button></div></div>`}
+function visible(it){const x=st[key(it)]||{s:"NO",q:null};
+  if(it.c!==cat)return false;
+  if(q&&!norm(it.b+" "+it.n).includes(norm(q)))return false;
+  if(filt==="on")return x.s==="SI";if(filt==="off")return x.s!=="SI";if(filt==="nq")return x.q===null;return true}
+function render(){const L=ITEMS.filter(visible);let h="",b="";
+  L.forEach(it=>{if(it.b!==b){b=it.b;h+=`<div class="brand">${it.b}</div>`}h+=rowHTML(it)});
+  $("list").innerHTML=h||'<div class="msg">No hay perfumes con ese filtro.</div>';
+  const on=ITEMS.filter(it=>it.c===cat&&(st[key(it)]||{}).s==="SI").length,tot=ITEMS.filter(it=>it.c===cat).length;
+  $("count").textContent=live?`${on} de ${tot} con stock en la página`:""}
+function setQ(k,v){const it=ITEMS.find(i=>key(i)===k),x=st[k];v=Math.max(0,Math.min(9999,Math.floor(v)));if(isNaN(v))return;
+  x.q=v;x.s=v>0?"SI":"NO";x.note="Guardando…";upd(k);
+  clearTimeout(timers[k]);timers[k]=setTimeout(async()=>{try{const d=await post({c:it.c,n:it.n,q:v});
+      if(d.ok){x.s=d.s;x.q=d.q;x.note="Guardado"}else{x.note="No se guardó: "+(d.error||"error");if(/PIN/.test(d.error||"")){authed=false;msg(d.error,true)}}}
+    catch(e){x.note="No se guardó: sin conexión"}upd(k)},700)}
+function upd(k){const el=document.querySelector(`.row[data-k="${CSS.escape(k)}"]`);if(!el)return;const it=ITEMS.find(i=>key(i)===k);
+  const t=document.createElement("div");t.innerHTML=rowHTML(it);const n=t.firstElementChild;
+  const a=document.activeElement,keepInput=a&&el.contains(a)&&a.tagName==="INPUT";
+  if(keepInput){el.querySelector(".state").innerHTML=n.querySelector(".state").innerHTML;el.querySelector('[data-d="-1"]').disabled=n.querySelector('[data-d="-1"]').disabled}
+  else el.replaceWith(n);
+  const on=ITEMS.filter(i=>i.c===cat&&(st[key(i)]||{}).s==="SI").length,tot=ITEMS.filter(i=>i.c===cat).length;$("count").textContent=`${on} de ${tot} con stock en la página`}
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;const k=b.closest(".row").dataset.k,x=st[k];setQ(k,(x.q||0)+Number(b.dataset.d))});
+$("list").addEventListener("change",e=>{if(e.target.tagName!=="INPUT")return;const k=e.target.closest(".row").dataset.k;if(e.target.value==="")return;setQ(k,Number(e.target.value))});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("pinform").addEventListener("submit",e=>{e.preventDefault();const p=$("pin").value.trim();if(p)login(p)});
+load().then(()=>{if(pin&&API)login(pin)});
+</script>
+</body>
+</html>

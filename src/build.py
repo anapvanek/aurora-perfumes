@@ -14,7 +14,8 @@ contain=sorted({k for b,its in json.loads(m.group(1)) for it in its for k in it[
 contain=sorted(set(contain)|{k for k in ph if k.startswith('dec-')})
 s=open(os.path.join(SRC,'template.html'),encoding='utf8').read()
 hd=sorted(f[:-4] for f in os.listdir(os.path.join(SITE,'img','hd')) if f.endswith('.jpg')) if os.path.isdir(os.path.join(SITE,'img','hd')) else []
-s=s.replace('{{DATA}}',data).replace('{{HD}}',json.dumps(hd)).replace('{{PHOTOS}}',json.dumps(ph)).replace('{{CONTAIN}}',json.dumps(contain)).replace('{{SITE}}',URL)
+_api=(re.search(r'const STOCK_API="([^"]*)"',data) or [None,''])[1]
+s=s.replace('{{STOCK_API}}',_api).replace('{{DATA}}',data).replace('{{HD}}',json.dumps(hd)).replace('{{PHOTOS}}',json.dumps(ph)).replace('{{CONTAIN}}',json.dumps(contain)).replace('{{SITE}}',URL)
 open(os.path.join(SITE,'index.html'),'w',encoding='utf8').write(s)
 shutil.copy(os.path.join(SRC,'og.jpg'),os.path.join(SITE,'og.jpg'))
 missing=[k for k in re.findall(r'"((?:ext|tub|hog)-[\w-]+)"',data) if k not in ph]
@@ -34,3 +35,14 @@ _h=json.loads(re.search(r'const HMETA=(\{.*?\});\s*\n',data,re.S).group(1))
 for k,tab in [("PERFUMINAS TEXTILES","PERFUMINAS TEXTILES 250ML"),("DIFUSORES DE AMBIENTE","DIFUSORES DE AMBIENTE 125ML"),("DIFUSORES PARA AUTO","DIFUSORES PARA AUTO 10ML")]:
     if k in _h: fotos[tab]={"_fila2":(_h[k]['ph']+['',''])[:2]}
 json.dump(fotos,open(os.path.join(SITE,'fotos-planilla.json'),'w',encoding='utf8'),ensure_ascii=False)
+
+# /admin: control de stock por cantidad (originales y extractos), habla con tools/stockApi.gs
+def _img(p):
+    a=[x for x in p if not x.startswith('fic-') and x in ph]
+    return a[0] if a else ''
+_items=[{"c":"A","b":b,"n":it[0],"img":_img(it[4])} for b,its in json.loads(m.group(1)) for it in its]+\
+       [{"c":"E","b":b,"n":it[0],"img":_img(it[2])} for b,its in _arr('EXT') for it in its]
+_a=open(os.path.join(SRC,'admin.html'),encoding='utf8').read().replace('{{STOCK_API}}',_api).replace('{{ITEMS}}',json.dumps(_items,ensure_ascii=False))
+os.makedirs(os.path.join(SITE,'admin'),exist_ok=True)
+open(os.path.join(SITE,'admin','index.html'),'w',encoding='utf8').write(_a)
+print(f"site/admin/index.html: {len(_items)} productos")
