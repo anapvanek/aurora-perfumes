@@ -1080,7 +1080,7 @@ $("tp-r").addEventListener("click",async e=>{const id=(e.target.closest("button"
   if(id==="tp-sh"){const url=location.origin+location.pathname+"test/";if(navigator.share){try{await navigator.share({title:"¿Cuál es tu perfume ideal?",text:tpShare,url})}catch(x){}return}
     try{await navigator.clipboard.writeText(tpShare+" "+url);toast("Resultado copiado")}catch(x){prompt("Copiá tu resultado:",tpShare+" "+url)}}});
 $("tp-3").innerHTML=(a=>["ECLAIRE","KING","HAWAS FOR HIM"].map((n,i)=>a.find(x=>x.n===n)||a[i*7]||a[0]).filter(Boolean))(LIST.A.filter(x=>x.ok)).map(x=>`<div class="tp-a">${tpFoto(x)}</div>`).join("");
-if(new URLSearchParams(location.search).has("test"))tpAbrir(true);
+if(new URLSearchParams(location.search).has("test")){$("tp-go").textContent="Empezar el test";tpAbrir(true);if(window.tpYa)tpDe0()}
 
 // Volver arriba
 (function(){const b=$("totop");if(!b)return;const f=()=>{b.hidden=scrollY<1200};addEventListener("scroll",f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:"smooth"})})();
@@ -1097,6 +1097,9 @@ tick();setInterval(tick,1000)})();
 </script>
 <script>
 /* Arranque: pide el stock en vivo a la planilla y después corre la página (script #app) */
+/* Con ?test la portada del test se ve al instante, sin esperar el stock (el toque en "Empezar" queda anotado en tpYa) */
+if(/[?&]test\b/.test(location.search)){document.getElementById("tp").hidden=false;document.body.classList.add("tp-on");
+document.getElementById("tp-go").onclick=function(){window.tpYa=1;this.textContent="Un segundo…"};document.getElementById("tp-x").onclick=function(){location.replace(location.pathname)}}
 (function(){var API="https://script.google.com/macros/s/AKfycbwDG5JYls0xK4-___9xUiBMp3xL7XSfC26DGKm9o3tkuLZWEqomorsYo_6HxW5jOW1m/exec",K="aurora-live",c=null,go=false;
 try{c=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
 function boot(d){if(go)return;go=true;window.LIVE=d||null;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)}
