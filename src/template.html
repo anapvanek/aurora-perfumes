@@ -393,6 +393,7 @@ body.tp-on{overflow:hidden}body.tp-on .toast{z-index:60;bottom:calc(24px + env(s
 #tp-ops{display:grid;gap:10px;margin-top:20px}
 .tp-o{text-align:left;min-height:62px;padding:13px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);display:grid;gap:2px;align-content:center;cursor:pointer;transition:background .15s,border-color .15s}
 .tp-o b{font-weight:600;font-size:17px}.tp-o span{font-size:14px;color:var(--muted)}
+#tp-ops.dos{grid-template-columns:repeat(2,minmax(0,1fr))}#tp-ops.dos .tp-o{padding:11px 13px}#tp-ops.dos .tp-o:last-child:nth-child(odd){grid-column:1/-1}#tp-ops.dos b{font-size:15.5px;line-height:1.25}#tp-ops.dos span{font-size:13px;line-height:1.3}
 @media(hover:hover){.tp-o:hover{border-color:var(--forest);background:#fff}}
 .tp-o[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--cream)}.tp-o[aria-pressed=true] span{color:#dcd8c8}
 .tp-g{background:var(--forest);color:var(--cream);padding:calc(28px + env(safe-area-inset-top,0px)) 20px 40px}
@@ -885,21 +886,23 @@ $("pd-share").onclick=async()=>{const it=ITEMS[curP];if(!it)return;
 const TPQ=[
  {k:"destino",q:()=>"¿Para quién buscás perfume?",o:()=>[["vos","Para mí"],["regalo","Para regalar"]]},
  {k:"para",q:r=>r?"¿Qué tipo de perfume usa?":"¿Qué tipo de perfume buscás?",o:()=>[["Femenino","Femenino"],["Masculino","Masculino"],["Unisex","Unisex","De los que usa cualquiera"]]},
- {k:"momento",q:r=>r?"¿Para qué momento sería?":"¿Cuándo lo vas a usar más?",o:()=>[["Todos los días","Todos los días"],["Trabajo","Trabajo o estudio"],["Salida de noche","Salidas de noche"],["Cita","Una cita"]]},
+ {k:"momento",q:r=>r?"¿Para qué momento sería?":"¿Cuándo lo vas a usar más?",o:()=>[["Todos los días","Todos los días"],["Trabajo","Trabajo o estudio"],["Salida de noche","Salidas de noche"],["Cita","Una cita"],["Playa","Playa y vacaciones"]]},
  {k:"epoca",q:()=>"¿Para qué época del año?",o:()=>[["Calor","Los días de calor"],["Frío","Los días de frío"],["Todo el año","Todo el año"]]},
- {k:"huele",q:r=>r?"¿Qué olor le gustaría más?":"¿Qué olor te tienta más?",o:()=>[["Fresco","Recién bañado","Cítricos, menta, mar"],["Dulce","Un postre","Vainilla, caramelo, chocolate"],["Frutal","Frutas maduras","Mango, piña, frutos rojos"],["Floral","Un ramo de flores","Rosa, jazmín, iris"],["Madera y especias","Madera y especias","Cuero, tabaco, canela"]]},
+ {k:"huele",q:r=>r?"¿Qué olor le gustaría más?":"¿Qué olor te tienta más?",o:()=>[["Fresco","Recién bañado","Limón, menta, lavanda"],["Mar","Brisa de mar","Agua, sal, aire fresco"],["Dulce","Un postre","Vainilla, caramelo, miel"],["Frutal","Frutas jugosas","Manzana, frutilla, lichi"],["Tropical","Trago tropical","Coco, mango, piña"],["Floral","Ramo de flores","Rosa, jazmín, iris"],["Madera","Madera y cuero","Sándalo, cedro, cuero"],["Especias","Especias cálidas","Canela, tabaco, azafrán"]]},
  {k:"fuerza",q:()=>"¿Cuánto se tiene que sentir?",o:()=>[["Suave","Suave","Solo de cerca"],["Se nota","Que se note","Presente, sin invadir"],["Deja estela","Que deje estela","Que pregunten qué perfume es"]]},
- {k:"estilo",q:r=>r?"¿Cómo es esa persona?":"¿Cuál te describe mejor?",o:r=>[["Clásico",r?"De gustos clásicos":"Voy a lo seguro"],["Canchero",r?"Relajada y con onda":"Relax y con onda"],["Elegante",r?"Elegante, cuida los detalles":"Elegancia ante todo"],["Atrevido",r?"Le gusta llamar la atención":"Me gusta llamar la atención"]]}
+ {k:"estilo",q:r=>r?"¿Cómo es esa persona?":"¿Cuál te describe mejor?",o:r=>[["Clásico",r?"De gustos clásicos":"Voy a lo seguro"],["Canchero",r?"Relajada y con onda":"Relax y con onda"],["Elegante",r?"Elegante, cuida los detalles":"Elegancia ante todo"],["Atrevido",r?"Le gusta llamar la atención":"Me gusta llamar la atención"],["Romántico",r?"Romántica y dulce":"Romanticismo puro"],["Deportivo",r?"Activa, siempre en movimiento":"Siempre en movimiento"],["Misterioso",r?"Misteriosa, de pocas palabras":"Misterio y pocas palabras"],["Divertido",r?"Divertida, el alma de la fiesta":"El alma de la fiesta"]]}
 ];
-const TPC={Fresco:"#9fcfc4",Dulce:"#d99a4e",Frutal:"#e5795f",Floral:"#e0a3b4","Madera y especias":"#8a5a35"};
+const TPC={Fresco:"#9fcfc4",Dulce:"#d99a4e",Frutal:"#e5795f",Floral:"#e0a3b4",Mar:"#5fa3c4",Tropical:"#f0b13c",Madera:"#8a5a35",Especias:"#b5522f"};
+const TPN={Mar:"Olor a mar",Madera:"Amaderado",Especias:"Especiado",Playa:"Playa y vacaciones"};
+const TPREL={Fresco:"Mar",Mar:"Fresco",Frutal:"Tropical",Tropical:"Frutal",Madera:"Especias",Especias:"Madera"}; // olores parecidos
 let tpI=0,tpR={},tpQuieto=false,tpPush=false,tpShare="",tpFoco=null;
-const tpF=it=>{const a=PERFIL[it.n];return {para:a[0],huele:a[1],tb:a[2],momento:a[3],epoca:a[4],fuerza:a[5],estilo:a[6],frase:a[7]}};
+const tpF=it=>{const a=PERFIL[it.n];return {para:a[0],huele:a[1],momento:a[2],epoca:a[3],fuerza:a[4],estilo:a[5],frase:a[6]}};
 const tpPrecio=it=>it.pm-desc(it);
 function tpPuntos(f,r){
   if(r.para==="Unisex"?f.para!=="Unisex":f.para!==r.para&&f.para!=="Unisex")return -1; // nunca un masculino para una mujer ni al revés
-  const cerca=(a,b,m)=>a===b||a===m||b===m;
-  return (f.para===r.para?(r.destino==="regalo"?5:3):0)+(f.huele===r.huele?6:f.tb===r.huele?3.5:0)+(f.momento===r.momento?3:0)
-    +(f.epoca===r.epoca?3:cerca(f.epoca,r.epoca,"Todo el año")?1.5:0)+(f.fuerza===r.fuerza?2:cerca(f.fuerza,r.fuerza,"Se nota")?1:0)+(f.estilo===r.estilo?2:0)}
+  const cerca=(a,b,m)=>a===b||a===m||b===m,en=(l,v,p1,p2)=>l[0]===v?p1:l[1]===v?p2:0;
+  return (f.para===r.para?(r.destino==="regalo"?4:3):0)+(en(f.huele,r.huele,9,7.5)||en(f.huele,TPREL[r.huele]||"-",2,1))+en(f.momento,r.momento,3,2)
+    +(f.epoca===r.epoca?3:cerca(f.epoca,r.epoca,"Todo el año")?1.5:0)+(f.fuerza===r.fuerza?2:cerca(f.fuerza,r.fuerza,"Se nota")?1:0)+en(f.estilo,r.estilo,2.5,1.5)}
 function tpElegir(r){
   const h=s=>{let n=7;for(const c of s)n=(n*31+c.charCodeAt(0))%9973;return n},sem=JSON.stringify(r); // el empate se reparte según las respuestas
   const L=LIST.A.filter(it=>it.ok&&PERFIL[it.n]&&!(r.destino==="regalo"&&it.was)).map(it=>({it,s:tpPuntos(tpF(it),r),h:h(sem+it.n)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s||a.h-b.h);
@@ -909,13 +912,17 @@ function tpElegir(r){
   const ca=cand.find(x=>x.it.pm>=g.it.pm*1.08);if(ca)alt.push(ca);
   for(const x of resto)if(alt.length<2&&!alt.includes(x))alt.push(x);
   return [g.it,...alt.map(x=>x.it)]}
+/* Olor, momento y estilo: solo se ofrecen las opciones que cumple algún perfume en stock para ese género */
+const tpOpc=(p,r)=>{const o=p.o(r.destino==="regalo");if(!["huele","momento","estilo"].includes(p.k))return o;
+  const L=LIST.A.filter(it=>it.ok&&PERFIL[it.n]&&!(r.destino==="regalo"&&it.was)).map(tpF).filter(f=>f.para===r.para||f.para==="Unisex"),v=o.filter(([x])=>L.some(f=>f[p.k].includes(x)));
+  return v.length>1?v:o};
 const tpGuardar=()=>{try{sessionStorage.setItem("tp",JSON.stringify({i:tpI,r:tpR}))}catch(e){}};
 function tpVer(id){for(const s of ["tp-in","tp-q","tp-r"])$(s).hidden=s!==id;$("tp").scrollTop=0}
 function tpNivel(n){$("tp-liq").style.transform=`translateY(${180*(1-n/TPQ.length)}px)`;$("tp-col").setAttribute("fill",TPC[tpR.huele]||"#d9b779")}
 function tpPintar(){const p=TPQ[tpI],r=tpR.destino==="regalo";
   $("tp-n").textContent=`Pregunta ${tpI+1} de ${TPQ.length}`;$("tp-h").textContent=p.q(r);
-  $("tp-ops").innerHTML=p.o(r).map(([v,t,d])=>`<button class="tp-o" type="button" data-v="${v}" aria-pressed="${tpR[p.k]===v}"><b>${t}</b>${d?`<span>${d}</span>`:""}</button>`).join("");
-  tpNivel(tpI);tpVer("tp-q");$("tp-h").focus({preventScroll:true})}
+  const ops=tpOpc(p,tpR);$("tp-ops").innerHTML=ops.map(([v,t,d])=>`<button class="tp-o" type="button" data-v="${v}" aria-pressed="${tpR[p.k]===v}"><b>${t}</b>${d?`<span>${d}</span>`:""}</button>`).join("");
+  $("tp-ops").classList.toggle("dos",ops.length>5);tpNivel(tpI);tpVer("tp-q");$("tp-h").focus({preventScroll:true})}
 const tpFoto=it=>{const k=it.ph.find(x=>!isFic(x));return k?`<img src="${big(k)}" alt="${esc(itemName(it))}">`:`<span>${esc(itemName(it))}</span>`};
 const tpPr=it=>`<p class="tp-pr">${fmt(tpPrecio(it))}${desc(it)?` <s>${fmt(it.pm)}</s>`:it.was?` <s>${fmt(it.was)}</s>`:""}</p>${desc(it)?`<p class="tp-d">${fmt(desc(it))} de descuento por hacer el test</p>`:it.was?`<p class="tp-d">Ya está en promo: ${esc(it.why.toLowerCase())}</p>`:""}`;
 function tpFinal(){
@@ -923,7 +930,7 @@ function tpFinal(){
   if(!L.length){$("tp-r").innerHTML=`<div class="tp-m" style="padding-top:80px"><div class="tp-w"><h2 tabindex="-1">Justo ahora no tenemos uno así</h2><p>Escribinos por WhatsApp y te ayudamos a elegir.</p><div><a class="tp-b" href="https://wa.me/${WA}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div></div>`;tpVer("tp-r");return}
   tpIds=TEST_DESC?L.map(it=>it.id):[];LS.set("tp-desc",JSON.stringify(tpIds));render();renderCart();
   const [g,...al]=L,f=tpF(g),hay=L.some(desc);
-  const pega=[[f.huele===tpR.huele||f.tb===tpR.huele,"Olor "+tpR.huele.toLowerCase()],[f.momento===tpR.momento,tpR.momento],[f.epoca===tpR.epoca||f.epoca==="Todo el año",f.epoca==="Todo el año"?"Va todo el año":"Para el "+tpR.epoca.toLowerCase()],[f.fuerza===tpR.fuerza,tpR.fuerza],[f.estilo===tpR.estilo,tpR.estilo]].filter(x=>x[0]);
+  const pega=[[f.huele.includes(tpR.huele),TPN[tpR.huele]||"Olor "+tpR.huele.toLowerCase()],[f.momento.includes(tpR.momento),TPN[tpR.momento]||tpR.momento],[f.epoca===tpR.epoca||f.epoca==="Todo el año",f.epoca==="Todo el año"?"Va todo el año":"Para el "+tpR.epoca.toLowerCase()],[f.fuerza===tpR.fuerza,tpR.fuerza],[f.estilo.includes(tpR.estilo),tpR.estilo]].filter(x=>x[0]);
   const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Aurora Perfumes! Hice el test y me salió ${itemName(g)} de ${cap(g.b)}${desc(g)?`, con ${fmt(desc(g))} de descuento`:""}. Quería consultar.`)}`;
   $("tp-r").innerHTML=`<div class="tp-g"><div class="tp-w"><div class="tp-a">${tpFoto(g)}</div><div>
     <p class="sub">${r?"El perfume ideal para regalar es":"Tu perfume ideal es"}</p><h2 tabindex="-1">${esc(itemName(g))}</h2><p class="mk">${esc(cap(g.b))}, ${g.ml} ml, ${f.para.toLowerCase()}</p>
