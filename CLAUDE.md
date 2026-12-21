@@ -8,6 +8,7 @@ La dueña escribe en español rioplatense; responderle siempre en español.
 ## Estructura
 - `src/data.js` – datos del catálogo (DATA árabes, DEC decants, EXT extractos, TUB tubitos, HOG hogar y auto, HMETA, OUT_A, OUT_T).
 - `src/template.html` – diseño y lógica (carrito, pedido por WhatsApp, precios por cantidad).
+- `src/fichas.js` – fichas de los originales para el test (PERFIL).
 - `src/build.py` – genera `site/index.html`. Correr `python3 src/build.py` antes de cada commit.
 - `site/img/` – fotos de las tarjetas (tubitos/extractos/hogar 600x750, árabes 640x640 jpg). `site/img/hd/` – misma clave en alta (hasta 1200x1500, fichas 1200x1200): la usa la galería del detalle si existe (build.py arma el set HD). Al sumar fotos de Drive, generar las dos (recorte 4:5 centro; card -resize 600x750 q85, hd -resize '1200x1500>' q86). La clave en data.js = nombre del archivo sin `.jpg`. Fotos que la dueña manda por chat (sin Drive) usan nombre descriptivo, ej. `ext-goddess`.
   - árabes: nombre libre (ej. `asad`), fondo blanco.
@@ -57,3 +58,10 @@ rehace las fotos solo (no hace falta pedirle nada). Si no, después de agregar f
 - Columna H "CANTIDAD" en ÁRABES ORIGINALES y EXTRACTOS 60ML. Al guardar una cantidad el script pone G en SI (>0) o NO (0).
 - La página lee G de la planilla al abrirse (loader al final de template.html; el script principal es `<script type="text/plain" id="app">` y corre después) y pisa OUT_A, SOON_A y el ok de EXT. Guarda la última respuesta en localStorage. Si la respuesta llega cuando la página ya se mostró (espera hasta 3 s) y el stock mostrado es distinto (`stockViejo` en template), recarga una vez por sesión; el pedido no se pierde. Igual conviene mantener data.js al día: es el respaldo si la planilla no responde.
 - Al marcar stock a mano (pedidos por chat): cambiar G como siempre y, si la fila tiene CANTIDAD, ponerla en 0 al sacar del stock, para que no queden desparejas.
+
+## Test "¿Cuál es tu perfume ideal?" (desde 21/12/2026, pedido de Juan Cruz)
+- Botón "¿No sabés cuál elegir?" arriba de los originales. Enlace para compartir: `/test/` (lo genera build.py, con título propio para WhatsApp) → abre `/?test`. 7 preguntas; recomienda 1 original + 2 alternativas de precios distintos, solo con stock en vivo.
+- Fichas en `src/fichas.js` (`PERFIL`): para quién, huele a, también a, mejor para, época, intensidad, estilo, frase. Al sumar un original nuevo, agregarle la ficha (build.py avisa "SIN FICHA"; sin ficha no se recomienda). Salieron de una planilla borrador que está en el Drive de Juan Cruz ("Test perfume ideal - fichas de originales (borrador)"); si la corrigen, pasar los cambios a fichas.js.
+- "Para quién": ojo, Fragrantica marca "hombres y mujeres" a muchos que tiran a hombre. Unisex es solo el que se le vendería tranquilo a una mujer; ante la duda (ej. inspirado en un perfume masculino, como Rayhaan Elixir), va Masculino. Nunca se recomienda un masculino a una mujer ni al revés.
+- Descuento: `TEST_DESC=5000` en data.js (0 = sin descuento). 1 unidad de cada uno de los 3 perfumes del último resultado, solo a precio minorista: no se suma al mayorista (4+) ni a `PROMO_A`. Queda guardado en el navegador del cliente (`tp-desc`). En el pedido de WhatsApp figura como [TEST: -$5.000]. No se anuncia antes de hacer el test. La planilla no cambia.
+- Para regalo no se recomiendan los que están en `PROMO_A` (ej. vienen sin envoltorio).

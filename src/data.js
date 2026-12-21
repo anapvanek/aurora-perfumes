@@ -32,3 +32,4 @@ const HIDE_SOON=true;  // true = los árabes "Próximamente" no se muestran en l
 const HIDE_OUT=true;  // true = los árabes sin stock (OUT_A) no se muestran en la página
 const HIDE_OUT_E=true;  // true = los extractos sin stock no se muestran en la página
 const STOCK_API="https://script.google.com/macros/s/AKfycbwDG5JYls0xK4-___9xUiBMp3xL7XSfC26DGKm9o3tkuLZWEqomorsYo_6HxW5jOW1m/exec";  // enlace de la aplicación web de tools/stockApi.gs (stock en vivo y /admin). Vacío = usa solo lo de este archivo
+const TEST_DESC=5000;  // descuento por hacer el test: 1 unidad de cada perfume recomendado, solo a precio minorista (0 = sin descuento)
