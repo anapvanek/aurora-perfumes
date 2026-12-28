@@ -91,5 +91,7 @@ const PERFIL={
 "MOMENTO EXTRAIT":["Unisex", ["Dulce", "Especias"], ["Salida de noche", "Cita"], "Frío", "Deja estela", ["Elegante", "Misterioso"], "Azafrán, rosa, oud y caramelo: dulce y oriental."],
 "BORN IN ROMA INTENSE":["Masculino", ["Dulce", "Madera"], ["Cita", "Salida de noche"], "Frío", "Deja estela", ["Elegante", "Romántico"], "Vainilla, lavanda y vetiver: dulce, elegante y seductor."],
 "EROS FLAME":["Masculino", ["Especias", "Fresco"], ["Cita", "Salida de noche"], "Todo el año", "Se nota", ["Atrevido", "Romántico"], "Cítricos, pimienta y vainilla: cálido y seductor."],
-"ERBA PURA":["Unisex", ["Frutal", "Dulce"], ["Todos los días", "Cita"], "Todo el año", "Deja estela", ["Elegante", "Atrevido"], "Naranja, frutas y almizcle con vainilla: frutal, de lujo y con una estela enorme."]
+"ERBA PURA":["Unisex", ["Frutal", "Dulce"], ["Todos los días", "Cita"], "Todo el año", "Deja estela", ["Elegante", "Atrevido"], "Naranja, frutas y almizcle con vainilla: frutal, de lujo y con una estela enorme."],
+"EMAAN":["Femenino", ["Floral", "Fresco"], ["Todos los días", "Trabajo"], "Todo el año", "Se nota", ["Elegante", "Romántico"], "Azahar, jazmín y vainilla: floral, luminoso y femenino."],
+"NITRO RED INTENSE":["Masculino", ["Frutal", "Mar"], ["Salida de noche", "Todos los días"], "Todo el año", "Deja estela", ["Atrevido", "Divertido"], "Melón, durazno y sal marina con ámbar: frutal, salado y muy pegador."]
 };
